@@ -26,7 +26,10 @@
     "roundabout:frozen_red_sandstone",
     "roundabout:frozen_end_stone",
     "roundabout:frozen_obsidian",
-    "roundabout:climbing_wire"
+    "roundabout:climbing_wire",
+    "roundabout:shiny_emerald_block",
+    "roundabout:shiny_diamond_block",
+    "roundabout:shiny_gold_block"
 
   ]
 }

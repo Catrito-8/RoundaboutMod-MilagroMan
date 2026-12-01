@@ -352,6 +352,10 @@ public class FabricBlocks {
     public static final Block GINKGO_BUTTON = registerBlock("ginkgo_button",ModBlocks.GINKGO_BUTTON_PROPERTIES);
     public static final Block GINKGO_FALLEN_LEAVES = registerBlock("ginkgo_fallen_leaves",ModBlocks.GINKGO_FALLEN_LEAVES_PROPERTIES);
 
+    public static final Block SHINY_EMERALD_BLOCK = registerBlock("shiny_emerald_block",ModBlocks.SHINY_EMERALD_BLOCK_PROPERTIES);
+    public static final Block SHINY_DIAMOND_BLOCK = registerBlock("shiny_diamond_block",ModBlocks.SHINY_DIAMOND_BLOCK_PROPERTIES);
+    public static final Block SHINY_GOLD_BLOCK = registerBlock("shiny_gold_block",ModBlocks.SHINY_GOLD_BLOCK_PROPERTIES);
+
     private static <T extends BlockEntity> BlockEntityType<T> registerBE(String $$0, BlockEntityType.Builder<T> $$1) {
         Type<?> $$2 = Util.fetchChoiceType(References.BLOCK_ENTITY, $$0);
         return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation(Roundabout.MOD_ID,$$0), $$1.build($$2));
@@ -626,6 +630,9 @@ public class FabricBlocks {
         ModBlocks.GINKGO_BUTTON = GINKGO_BUTTON;
         ModBlocks.GINKGO_FALLEN_LEAVES = GINKGO_FALLEN_LEAVES;
 
+        ModBlocks.SHINY_EMERALD_BLOCK = SHINY_EMERALD_BLOCK;
+        ModBlocks.SHINY_DIAMOND_BLOCK = SHINY_DIAMOND_BLOCK;
+        ModBlocks.SHINY_GOLD_BLOCK = SHINY_GOLD_BLOCK;
         //ModBlocks.CHESSBOARD_BLOCK = CHESSBOARD_BLOCK;
 
         FireBlock fire = (FireBlock) Blocks.FIRE;

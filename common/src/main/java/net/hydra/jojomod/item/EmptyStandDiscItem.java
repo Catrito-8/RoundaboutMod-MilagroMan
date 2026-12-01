@@ -74,6 +74,7 @@ public class EmptyStandDiscItem extends Item {
         return InteractionResultHolder.consume($$3);
     }
 
+    // Plays the insert disc sfx
     public final void discNearby(Entity play, double range, int entid) {
         if (!play.level().isClientSide) {
             ServerLevel serverWorld = ((ServerLevel) play.level());

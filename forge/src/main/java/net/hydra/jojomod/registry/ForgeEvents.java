@@ -445,6 +445,10 @@ public class ForgeEvents {
         ModBlocks.KING_BED_BLOCK_ENTITY = ForgeBlocks.KING_BED_BLOCK_ENTITY.get();
         ModBlocks.FANCY_LIGHTER_BLOCK_ENTITY = ForgeBlocks.FANCY_LIGHTER_BLOCK_ENTITY.get();
         ModBlocks.FANCY_LIGHTER_BLOCK = ForgeBlocks.FANCY_LIGHTER_BLOCK.get();
+
+        ModBlocks.SHINY_EMERALD_BLOCK = ForgeBlocks.SHINY_EMERALD_BLOCK.get();
+        ModBlocks.SHINY_DIAMOND_BLOCK = ForgeBlocks.SHINY_DIAMOND_BLOCK.get();
+        ModBlocks.SHINY_GOLD_BLOCK = ForgeBlocks.SHINY_GOLD_BLOCK.get();
         //ModBlocks.CHESSBOARD_BLOCK_ENTITY = ForgeBlocks.CHESSBOARD_BLOCK_ENTITY.get();
 
         ModItems.STAND_ARROW = ForgeItems.STAND_ARROW.get();
@@ -729,6 +733,10 @@ public class ForgeEvents {
         ModBlocks.GINKGO_PRESSURE_PLATE = ForgeBlocks.GINKGO_PRESSURE_PLATE.get();
         ModBlocks.GINKGO_BUTTON = ForgeBlocks.GINKGO_BUTTON.get();
         ModBlocks.GINKGO_FALLEN_LEAVES = ForgeBlocks.GINKGO_FALLEN_LEAVES.get();
+
+        ModBlocks.SHINY_EMERALD_BLOCK = ForgeBlocks.SHINY_EMERALD_BLOCK.get();
+        ModBlocks.SHINY_DIAMOND_BLOCK = ForgeBlocks.SHINY_DIAMOND_BLOCK.get();
+        ModBlocks.SHINY_GOLD_BLOCK = ForgeBlocks.SHINY_GOLD_BLOCK.get();
 
         ModItems.CAT_REMAINS = ForgeItems.CAT_REMAINS.get();
         ModItems.OCELOT_REMAINS = ForgeItems.OCELOT_REMAINS.get();

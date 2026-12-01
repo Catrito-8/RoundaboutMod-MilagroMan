@@ -209,6 +209,10 @@ public class ModBlocks {
 
     public static Block MELON_PARFAIT;
 
+    public static Block SHINY_EMERALD_BLOCK;
+    public static Block SHINY_DIAMOND_BLOCK;
+    public static Block SHINY_GOLD_BLOCK;
+
     public static final WoodType GINKGO_WOOD_TYPE =
             AccessWoodType.roundabout$register(
                     new WoodType("ginkgo", BlockSetType.OAK)
@@ -1295,6 +1299,31 @@ public class ModBlocks {
             BlockSetType.OAK,
             30,
             true
+    );
+
+    public static Block SHINY_EMERALD_BLOCK_PROPERTIES = new Block(
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.EMERALD)
+                    .instrument(NoteBlockInstrument.CREEPER)
+                    .lightLevel(state -> 5)
+                    .strength(2.0F, 16.0F)
+                    .sound(SoundType.GLASS)
+    );
+    public static Block SHINY_DIAMOND_BLOCK_PROPERTIES = new Block(
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DIAMOND)
+                    .instrument(NoteBlockInstrument.CREEPER)
+                    .lightLevel(state -> 5)
+                    .strength(2.0F, 16.0F)
+                    .sound(SoundType.GLASS)
+    );
+    public static Block SHINY_GOLD_BLOCK_PROPERTIES = new Block(
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .instrument(NoteBlockInstrument.CREEPER)
+                    .lightLevel(state -> 5)
+                    .strength(2.0F, 16.0F)
+                    .sound(SoundType.GLASS)
     );
     public static List<String> dontGenState = new ArrayList<String>();
     public static List<String> blockBlacklist = Arrays.asList(

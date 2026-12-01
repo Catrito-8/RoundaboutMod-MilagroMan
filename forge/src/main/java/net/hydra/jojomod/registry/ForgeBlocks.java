@@ -471,6 +471,13 @@ public class ForgeBlocks {
     public static final RegistryObject<Block> GINKGO_FALLEN_LEAVES = BLOCKS.register("ginkgo_fallen_leaves",
             () -> GINKGO_FALLEN_LEAVES_PROPERTIES);
 
+    public static final RegistryObject<Block> SHINY_EMERALD_BLOCK = BLOCKS.register("shiny_emerald_block",
+            () -> SHINY_EMERALD_BLOCK_PROPERTIES);
+    public static final RegistryObject<Block> SHINY_DIAMOND_BLOCK = BLOCKS.register("shiny_diamond_block",
+            () -> SHINY_DIAMOND_BLOCK_PROPERTIES);
+    public static final RegistryObject<Block> SHINY_GOLD_BLOCK = BLOCKS.register("shiny_gold_block",
+            () -> SHINY_GOLD_BLOCK_PROPERTIES);
+
     public static final RegistryObject<BlockEntityType<OasisMudBlockEntity>> OASIS_MUD_BLOCK_ENTITY = BLOCK_ENTITIES.register("oasis_mud_block",
             () -> BlockEntityType.Builder.of(OasisMudBlockEntity::new, OASIS_MUD_BLOCK.get()).build(Util.fetchChoiceType(References.BLOCK_ENTITY, "oasis_mud_block")));
     public static final RegistryObject<BlockEntityType<MirrorBlockEntity>> MIRROR_BLOCK_ENTITY = BLOCK_ENTITIES.register("mirror",

@@ -502,6 +502,26 @@ public class ForgeItems {
             addToBuildingTab(ITEMS.register("ginkgo_fallen_leaves",
                     () -> new BlockItem(ForgeBlocks.GINKGO_FALLEN_LEAVES.get(),
                             new Item.Properties())));
+
+     public static final RegistryObject<Item> SHINY_EMERALD = addToWIPTab(ITEMS.register("shiny_emerald",
+            () -> new Item(new Item.Properties())));
+    public static final RegistryObject<BlockItem> SHINY_EMERALD_BLOCK =
+            addToBuildingTab(ITEMS.register("shiny_emerald_block",
+                    () -> new BlockItem(ForgeBlocks.SHINY_EMERALD_BLOCK.get(),
+                            new Item.Properties())));
+    public static final RegistryObject<Item> SHINY_DIAMOND = addToWIPTab(ITEMS.register("shiny_diamond",
+            () -> new Item(new Item.Properties())));
+    public static final RegistryObject<BlockItem> SHINY_DIAMOND_BLOCK =
+            addToBuildingTab(ITEMS.register("shiny_diamond_block",
+                    () -> new BlockItem(ForgeBlocks.SHINY_DIAMOND_BLOCK.get(),
+                            new Item.Properties())));
+    public static final RegistryObject<Item> SHINY_GOLD_INGOT = addToWIPTab(ITEMS.register("shiny_gold_ingot",
+            () -> new Item(new Item.Properties())));
+    public static final RegistryObject<BlockItem> SHINY_GOLD_BLOCK =
+            addToBuildingTab(ITEMS.register("shiny_gold_block",
+                    () -> new BlockItem(ForgeBlocks.SHINY_GOLD_BLOCK.get(),
+                            new Item.Properties())));
+
     public static final RegistryObject<BlockItem> CULTIVATION_POT_ITEM = addToBuildingTab(ITEMS.register("cultivation_pot",
             () -> new BlockItem(ForgeBlocks.CULTIVATION_POT.get(),
                     new Item.Properties()

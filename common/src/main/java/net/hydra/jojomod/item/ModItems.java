@@ -147,6 +147,13 @@ public class ModItems {
 
     public static Item IRON_BALL_CROSSBOW;
 
+    public static Item SHINY_DIAMOND;
+    public static Item SHINY_DIAMOND_BLOCK;
+    public static Item SHINY_EMERALD;
+    public static Item SHINY_EMERALD_BLOCK;
+    public static Item SHINY_GOLD_INGOT;
+    public static Item SHINY_GOLD_BLOCK;
+
     public static Item GINKGO_LOG;
     public static Item GINKGO_PLANKS;
     public static Item GINKGO_LEAVES;

@@ -311,6 +311,14 @@ public class FabricItems {
     public static Item STAND_DISC = registerItem("stand_disc", new EmptyStandDiscItem(new Item.Properties().stacksTo(1)));
     public static Item COFFEE_GUM = registerItem("coffee_gum", new Item(new Item.Properties().food(ModFoodComponents.COFFEE_GUM)));
 
+
+    public static Item SHINY_EMERALD = registerItem("shiny_emerald", new Item(new Item.Properties()));
+    public static Item SHINY_EMERALD_BLOCK = ModBlocks.SHINY_EMERALD_BLOCK.asItem();
+    public static Item SHINY_DIAMOND = registerItem("shiny_diamond", new Item(new Item.Properties()));
+    public static Item SHINY_DIAMOND_BLOCK = ModBlocks.SHINY_DIAMOND_BLOCK.asItem();
+    public static Item SHINY_GOLD_INGOT = registerItem("shiny_gold_ingot", new Item(new Item.Properties()));
+    public static Item SHINY_GOLD_BLOCK = ModBlocks.SHINY_GOLD_BLOCK.asItem();
+
     public static Item GINKGO_LOG = ModBlocks.GINKGO_LOG.asItem();
     public static Item GINKGO_PLANKS = ModBlocks.GINKGO_PLANKS.asItem();
     public static Item GINKGO_LEAVES = ModBlocks.GINKGO_LEAVES.asItem();
@@ -989,6 +997,12 @@ public class FabricItems {
                         entries.accept(ZOMBIE_HORSE_THREAD);
                         entries.accept(ZOMBIE_HORSE_MURAL);
                         entries.accept(PAINTING_ZOMBIE_HORSE);
+                        entries.accept(SHINY_EMERALD);
+                        entries.accept(ModBlocks.SHINY_EMERALD_BLOCK);
+                        entries.accept(SHINY_DIAMOND);
+                        entries.accept(ModBlocks.SHINY_DIAMOND_BLOCK);
+                        entries.accept(SHINY_GOLD_INGOT);
+                        entries.accept(ModBlocks.SHINY_GOLD_BLOCK);
                     }).build());
     public static final CreativeModeTab FOG_BLOCK_ITEMS = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
             new ResourceLocation(Roundabout.MOD_ID, "justice_fog_items"),
@@ -1190,8 +1204,13 @@ public class FabricItems {
         ModItems.GINKGO_BUTTON = GINKGO_BUTTON;
         ModItems.GINKGO_BOAT = GINKGO_BOAT;
         ModItems.GINKGO_CHEST_BOAT = GINKGO_CHEST_BOAT;
-        ModItems.GINKGO_FALLEN_LEAVES = GINKGO_FALLEN_LEAVES ;
-
+        ModItems.GINKGO_FALLEN_LEAVES = GINKGO_FALLEN_LEAVES;
+        ModItems.SHINY_EMERALD = SHINY_EMERALD;
+        ModItems.SHINY_EMERALD_BLOCK = SHINY_EMERALD_BLOCK;
+        ModItems.SHINY_DIAMOND = SHINY_DIAMOND;
+        ModItems.SHINY_DIAMOND_BLOCK = SHINY_DIAMOND_BLOCK;
+        ModItems.SHINY_GOLD_INGOT = SHINY_GOLD_INGOT;
+        ModItems.SHINY_GOLD_BLOCK = SHINY_GOLD_BLOCK;
 
 
         ModItems.HERB_TEA = HERB_TEA;
