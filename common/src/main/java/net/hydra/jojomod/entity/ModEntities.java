@@ -6,8 +6,7 @@ import net.hydra.jojomod.entity.badCompanyTroops.*;
 import net.hydra.jojomod.entity.gold_experience.*;
 import net.hydra.jojomod.entity.mobs.*;
 import net.hydra.jojomod.entity.corpses.*;
-import net.hydra.jojomod.entity.npcs.Aesthetician;
-import net.hydra.jojomod.entity.npcs.ZombieAesthetician;
+import net.hydra.jojomod.entity.npcs.*;
 import net.hydra.jojomod.entity.objects.*;
 import net.hydra.jojomod.entity.paintings.*;
 import net.hydra.jojomod.entity.pathfinding.AnubisPossessorEntity;
@@ -75,6 +74,7 @@ public class ModEntities {
     public static EntityType<JumpinJackFlashEntity> JUMPIN_JACK_FLASH;
     public static EntityType<BlockBombEntity> BLOCK_BOMB;
     public static EntityType<SheerHeartAttackEntity> SHEER_HEART_ATTACK;
+    public static EntityType<TrackingCloudEntity> TRACKING_CLOUD;
     public static EntityType<CinderellaEntity> CINDERELLA;
     public static EntityType<CaliforniaKingBedEntity> CALIFORNIA_KING_BED;
     public static EntityType<PlanetWavesEntity> PLANET_WAVES;
@@ -95,6 +95,7 @@ public class ModEntities {
     public static EntityType<WalkingHeartEntity> WALKING_HEART;
     public static EntityType<JusticePirateEntity> JUSTICE_PIRATE;
     public static EntityType<DarkMirageEntity> DARK_MIRAGE;
+    public static EntityType<KingNothingEntity> KING_NOTHING;
     public static EntityType<TuskEntity> TUSK_A1;
     public static EntityType<TuskEntity> TUSK_A2;
     public static EntityType<TuskEntity> TUSK_A3;
@@ -115,7 +116,9 @@ public class ModEntities {
     public static EntityType<DiverKickEntity> DIVER_KICK;
     public static EntityType<BoneProjectileEntity> BONE_PROJECTILE;
     public static EntityType<GoldExperienceEntity> GOLD_EXPERIENCE;
+    public static EntityType<GoldExperienceRequiemEntity> GOLD_EXPERIENCE_REQUIEM;
     public static EntityType<GoldExperienceBetaEntity> GOLD_EXPERIENCE_BETA;
+    public static EntityType<GoldExperienceRequiemDeimosEntity> GOLD_EXPERIENCE_REQUIEM_DEIMOS;
     public static EntityType<GEBrambleEntity> GE_BRAMBLE;
     public static EntityType<GEThornEntity> GE_THORN;
     public static EntityType<GEBatEntity> GE_BAT;
@@ -135,6 +138,7 @@ public class ModEntities {
     public static EntityType<BladedBowlerHatEntity> BLADED_BOWLER_HAT;
     public static EntityType<RoundaboutBulletEntity> ROUNDABOUT_BULLET_ENTITY;
     public static EntityType<BadCompanyBulletEntity> BAD_COMPANY_BULLET_ENTITY;
+    public static EntityType<BadCompanyTankMisselEntity> BAD_COMPANY_TANK_MISSEL_ENTITY;
     public static EntityType<EmperorBulletEntity> EMPEROR_BULLET;
     public static EntityType<PoisonLlamaSpit> POISON_LLAMA_SPIT;
     public static EntityType<RattDartEntity> RATT_DART;
@@ -207,8 +211,11 @@ public class ModEntities {
     public static EntityType<MonaLisaPainting> MONA_LISA_PAINTING;
     public static EntityType<BirthOfVenusPainting> BIRTH_OF_VENUS_PAINTING;
     public static EntityType<ZombieHorsePainting> ZOMBIE_HORSE_PAINTING;
+    public static EntityType<NautilusShellPainting> NAUTILUS_SHELL_PAINTING;
 
     public static EntityType<ZombieHorseMural> ZOMBIE_HORSE_MURAL;
+
+    public static EntityType<SpinMaster> SPIN_MASTER;
 
     public static EntityType<DIONPC> DIO;
     public static EntityType<AvdolNPC> AVDOL;

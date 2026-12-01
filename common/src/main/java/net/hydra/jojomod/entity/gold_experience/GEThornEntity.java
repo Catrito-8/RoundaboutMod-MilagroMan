@@ -4,6 +4,7 @@ import net.hydra.jojomod.entity.stand.StandEntity;
 import net.hydra.jojomod.event.index.PowerIndex;
 import net.hydra.jojomod.event.index.PowerTypes;
 import net.hydra.jojomod.event.powers.DamageHandler;
+import net.hydra.jojomod.event.powers.ModDamageTypes;
 import net.hydra.jojomod.event.powers.StandPowers;
 import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.stand.powers.PowersGoldExperience;
@@ -82,11 +83,11 @@ public class GEThornEntity extends Entity {
                     if (damagedVictims.contains(actualVictim)) continue;
 
                     Vec3 prevVelocity = target.getDeltaMovement();
-                    float damage = 1.2F;
+                    float damage = 0.4F; // it was 1.2F
                     if (caster != null && ((StandUser) caster).roundabout$getStandPowers() instanceof PowersGoldExperience gePowers) {
-                        damage = gePowers.getBrambleDamage(actualVictim);
+                        damage = gePowers.getThornDamage(actualVictim);
                     }
-                    if (DamageHandler.StandDamageEntity(target, damage, caster)) {
+                    if (target.hurt(ModDamageTypes.of(target.level(), ModDamageTypes.BRAMBLE, caster != null ? caster : this), damage)) {
                         target.setDeltaMovement(prevVelocity);
                         target.hurtMarked = true;
                         damagedVictims.add(actualVictim);

@@ -111,9 +111,13 @@ public class ClientConfig implements Cloneable {
     @NestedOption(group = "modded")
     public ClientConfig.DiverDownSettings diverDownSettings;
     @NestedOption(group = "modded")
+    public ClientConfig.GoldExperienceSettings goldExperienceSettings;
+    @NestedOption(group = "modded")
     public ClientConfig.SilverChariotSettings silverChariotSettings;
     @NestedOption(group = "modded")
     public ClientConfig.LyinEyesSettings lyinEyesSettings;
+    @NestedOption(group = "modded")
+    public ClientConfig.KingNothingSettings kingNothingSettings;
     @NestedOption(group = "modded")
     public ClientConfig.CatchTheRainbowSettings catchTheRainbowSettings;
   /*  @NestedOption(group = "modded")
@@ -225,6 +229,8 @@ public class ClientConfig implements Cloneable {
         public Integer killerQueenCurrentBombSize;
         @IntOption(group = "inherit", value = 1, min = 1, max = 8)
         public Integer goldExperienceCurrentAnimal;
+        @IntOption(group = "inherit", value = 0, min = 0, max = 1)
+        public Integer silverChariotSwordProjectileType;
     }
     public static class VanillaMCTweaks {
         @BooleanOption(group = "inherit", value = true)
@@ -256,6 +262,10 @@ public class ClientConfig implements Cloneable {
         @BooleanOption(group = "inherit", value = true)
         public Boolean itemToolsProtection;
     }
+    public static class KingNothingSettings {
+        @BooleanOption(group = "inherit", value = true)
+        public Boolean highlightInItemTrack;
+    }
     public static class WhitesnakeSettings {
         @BooleanOption(group = "inherit", value = false)
         public Boolean forceThirdPersonInControlMode;
@@ -268,23 +278,37 @@ public class ClientConfig implements Cloneable {
         @BooleanOption(group = "inherit", value = false)
         public Boolean forceThirdPersonInGroundDive;
     }
+    public static class GoldExperienceSettings {
+        @BooleanOption(group = "inherit", value = false)
+        public Boolean showRTZSkyboxUser;
+    }
     public static class SilverChariotSettings {
         @BooleanOption(group = "inherit", value = false)
         public Boolean silverChariotForceThirdPersonInControlMode;
         // @BooleanOption(group = "inherit", value = true)
-        // public Boolean silverChariotUniqueControlModeEntityRendering;
-        // @BooleanOption(group = "inherit", value = true)
         // public Boolean silverChariotControlModeVisualEffectLostSight;
         @BooleanOption(group = "inherit", value = true)
         public Boolean silverChariotRenderAfterimages;
-        @IntOption(group = "inherit", value = 5, min = 2, max = 10)
+        @IntOption(group = "inherit", value = 4, min = 2, max = 10)
         public Integer silverChariotAfterimagesMaxAmount;
-        @IntOption(group = "inherit", value = 10, min = 1, max = 20)
+        @IntOption(group = "inherit", value = 5, min = 1, max = 20)
         public Integer silverChariotTickIntervalBetweenAfterimage;
-        // @FloatOption(group = "inherit", value = 1F, min = 0, max = 1)
-        // public Float silverChariotAfterimageOpacity;
-        @BooleanOption(group = "inherit", value = true)
-        public Boolean silverChariotShouldRenderAfterimagesForUserWhileInFirstPerson;
+        @BooleanOption(group = "inherit", value = false)
+        public Boolean silverChariotShouldRenderAfterimagesWhileUserInFirstPerson;
+        @FloatOption(group = "inherit", value = 0.9F, min = 0F, max = 10F)
+        public Float silverChariotAfterimageBaseSpeed;
+        @IntOption(group = "inherit", value = 100, min = 0, max = 72000)
+        public Integer silverChariotAfterimageSpeedMultiplier;
+        // @BooleanOption(group = "inherit", value = true)
+        // public Boolean silverChariotShouldForceLeftMainArmWithPart5SkinInArmSummonMode;
+        @FloatOption(group = "inherit", value = 0.2F, min = 0F, max = 10F)
+        public Float silverChariotUnarmouredBaseOscillationSpeed;
+        @IntOption(group = "inherit", value = 100, min = 0, max = 72000)
+        public Integer silverChariotUnarmouredOscillationSpeedMultiplier;
+        @FloatOption(group = "inherit", value = 0.2F, min = 0F, max = 10F)
+        public Float silverChariotAfterimageBaseOscillationSpeed;
+        @IntOption(group = "inherit", value = 100, min = 0, max = 72000)
+        public Integer silverChariotAfterimageOscillationSpeedMultiplier;
     }
     public static class LyinEyesSettings {
         @BooleanOption(group = "inherit", value = false)

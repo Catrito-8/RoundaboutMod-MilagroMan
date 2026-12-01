@@ -885,9 +885,9 @@ public class PowersMagiciansRed extends NewPunchingStand {
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this.getSelf()));
         if (blockHit.getType() == HitResult.Type.BLOCK){
             grabBlock2 = blockHit.getBlockPos();
-            if (this.self.level().getBlockState(grabBlock2).is(Blocks.CAMPFIRE)){
+            if (this.self.level().getBlockState(grabBlock2).getBlock() instanceof CampfireBlock){
                 return blockHit.getBlockPos();
-            } else if (this.self.level().getBlockState(grabBlock2).is(Blocks.CANDLE)){
+            } else if (this.self.level().getBlockState(grabBlock2).getBlock() instanceof CandleBlock){
                 return blockHit.getBlockPos();
             } else if (this.self.level().getBlockState(grabBlock2).getBlock() instanceof FrozenBlock){
                 return blockHit.getBlockPos();
@@ -1308,7 +1308,6 @@ public class PowersMagiciansRed extends NewPunchingStand {
     public static final byte FIRESTORM = 106;
     public static final byte CRY_3_NOISE = 107;
     public static final byte BIND_CHARGE_NOISE = 108;
-
     @Override
     public boolean canLightFurnace(){
         return true;
@@ -2842,7 +2841,7 @@ public class PowersMagiciansRed extends NewPunchingStand {
     public boolean setFire(){
         if (grabBlock != null){
             BlockState state = this.self.level().getBlockState(grabBlock);
-            if (state.is(Blocks.CAMPFIRE)) {
+            if (state.getBlock() instanceof CampfireBlock) {
                 if (!state.getValue(CampfireBlock.LIT) && this.getSelf().level().getGameRules().getBoolean(ModGamerules.ROUNDABOUT_STAND_GRIEFING) && !(this.self instanceof ServerPlayer SP && SP.gameMode.getGameModeForPlayer() == GameType.ADVENTURE)) {
                     this.getSelf().level().setBlockAndUpdate(grabBlock, state.setValue(CampfireBlock.LIT, true));
                 }
@@ -3417,14 +3416,14 @@ public class PowersMagiciansRed extends NewPunchingStand {
             boolean lasthit = false;
             if (this.getActivePowerPhase() >= this.getActivePowerPhaseMax()) {
                 /*The last hit in a string has more power and knockback if you commit to it*/
-                pow = getHeavyPunchStrength(entity);
+                pow = getHeavyPunchStrengthBase(entity);
                 knockbackStrength = 0.2F;
                 if (entity instanceof Player){
                     knockbackStrength = 0.3F;
                 }
                 lasthit = true;
             } else {
-                pow = getPunchStrength(entity);
+                pow = getPunchStrengthBase(entity);
                 knockbackStrength = 0.14F;
             }
 

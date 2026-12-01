@@ -1,7 +1,7 @@
 package net.hydra.jojomod.stand.powers;
 
 import com.google.common.collect.Lists;
-import net.hydra.jojomod.Roundabout;
+import net.hydra.jojomod.access.ILivingEntityAccess;
 import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.client.ClientNetworking;
 import net.hydra.jojomod.client.ClientUtil;
@@ -16,6 +16,7 @@ import net.hydra.jojomod.event.index.SoundIndex;
 import net.hydra.jojomod.event.powers.ModDamageTypes;
 import net.hydra.jojomod.event.powers.StandPowers;
 import net.hydra.jojomod.event.powers.StandUser;
+import net.hydra.jojomod.item.FirearmItem;
 import net.hydra.jojomod.sound.ModSounds;
 import net.hydra.jojomod.stand.powers.elements.PowerContext;
 import net.hydra.jojomod.stand.powers.presets.NewDashPreset;
@@ -39,12 +40,12 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -97,13 +98,17 @@ public class Powers20thCenturyBoy extends NewDashPreset {
     @Override
     public void onStandSummon(boolean desummon) {
         super.onStandSummon(desummon);
-        setInvincibleState(false);
+        setInvincibleState(false, true);
+        if (self instanceof Player) {
+            this.getStandUserSelf().roundabout$setStandAnimation((byte) 0);
+            this.getStandUserSelf().roundabout$getWornStandAnimation().stop();
+        }
     }
 
     @Override
     public void onStandSwitch() {
         super.onStandSwitch();
-        setInvincibleState(false);
+        setInvincibleState(false, true);
     }
 
 
@@ -176,14 +181,16 @@ public class Powers20thCenturyBoy extends NewDashPreset {
     }
 
     /** wip stuffz **/
+    /* The stand is finished!
     public boolean isWip(){return true;}
+
     public Component ifWipListDevStatus(){
         return Component.translatable(  "roundabout.dev_status.active").withStyle(ChatFormatting.DARK_PURPLE);
     }
     public Component ifWipListDev(){
         return Component.literal(  "Waiter").withStyle(ChatFormatting.WHITE);
     }
-
+    /*
     @Override
     public boolean isStandEnabled() {return ClientNetworking.getAppropriateConfig().centuryBoySettings.enableCenturyBoy;}
 
@@ -212,6 +219,7 @@ public class Powers20thCenturyBoy extends NewDashPreset {
         GHOST = 21,
         WANDERING = 22,
         PARASITE = 23,
+        CHORUS = 24,
 
         // dont mind me
         CLIENT_SYNC = 100;
@@ -240,7 +248,8 @@ public class Powers20thCenturyBoy extends NewDashPreset {
                 EVIL_PUMPKIN,
                 GHOST,
                 WANDERING,
-                PARASITE
+                PARASITE,
+                CHORUS
 
         );
     }
@@ -270,6 +279,7 @@ public class Powers20thCenturyBoy extends NewDashPreset {
             case Powers20thCenturyBoy.GHOST -> Component.translatable("skins.roundabout.20_centuryboy.ghost");
             case Powers20thCenturyBoy.WANDERING -> Component.translatable("skins.roundabout.20_centuryboy.wandering");
             case Powers20thCenturyBoy.PARASITE -> Component.translatable("skins.roundabout.20_centuryboy.parasite");
+            case Powers20thCenturyBoy.CHORUS -> Component.translatable("skins.roundabout.20_centuryboy.chorus");
             default -> Component.translatable("skins.roundabout.20_centuryboy.manga");
         };
     }
@@ -364,8 +374,28 @@ public class Powers20thCenturyBoy extends NewDashPreset {
         setInvincibleState(invincible, false);
     }
     public void setInvincibleState(boolean invincible, boolean loading) {
+        if (isDazed(self)) { return; }
+
+        if (self instanceof Mob) {
+            if (invincible == invincibleState) {
+                return;
+            }
+        }
+
+        if (self.isPassenger()) {
+            Vec3 vec = self.getVehicle().getDismountLocationForPassenger(self);
+            self.stopRiding();
+            self.dismountTo(vec.x, vec.y, vec.z);
+        }
+        ((ILivingEntityAccess) self).roundabout$setSharedFlag(7, false);
+
         invincibleState = invincible;
         if (invincible) {
+            if (this.self.getItemInHand(this.self.getUsedItemHand()).getItem() instanceof FirearmItem){
+                ItemStack stack = this.self.getItemInHand(this.self.getUsedItemHand());
+                FirearmItem gun = (FirearmItem) stack.getItem();
+                gun.cancelReload(stack, (Player) this.self);
+            }
             switch (mode) {
                 case 1 -> {
                     staticMode = 1;
@@ -386,6 +416,11 @@ public class Powers20thCenturyBoy extends NewDashPreset {
             }
             this.self.stopUsingItem();
             if(this.isClient()){ClientUtil.stopDestroyingBlock();}
+
+            if (self instanceof Player PL && !ClientNetworking.getAppropriateConfig().centuryBoySettings.CBCanMoveCamera) {
+                playerheadRotY = PL.getViewYRot(1);
+                playerheadRotX = PL.getViewXRot(1);
+            }
         } else {
             staticMode = 0;
         }
@@ -679,19 +714,34 @@ public class Powers20thCenturyBoy extends NewDashPreset {
 
     @Override public boolean cancelSprintParticles() {return invincibleState;}
 
+    @Override
+    public boolean cancelItemUse() {
+        return invincibleState;
+    }
 
-    private int stallingTicks = 0;
+    private int getStallingPenalityCap() { return 120; }
+    private float getPenalityMultiplier() {return 1.5F; }
 
     private void setCooldownCheck() {
+        if (ClientNetworking.getAppropriateConfig().centuryBoySettings.useOldStallSytem) { return; }
+
         int normalCooldown = ConfigManager.getConfig().centuryBoySettings.invincibilityCooldown;
         int punishment = 0;
-        if (stallingTicks > 120) {
-            punishment = (int)((stallingTicks - 120) * 1.5f);
+        int check = getMaxDefenceTicks() - currentDefenseTicks;
+        if (check > getStallingPenalityCap()) {
+            punishment = Math.round((check - getStallingPenalityCap()) * getPenalityMultiplier());
         }
-        stallingTicks = 0;
 
+        if (!isClient()) {
+            if (this.getSelf() instanceof Player) {
+                S2CPacketUtil.sendCooldownSyncPacket(((ServerPlayer) this.getSelf()), PowerIndex.SKILL_2, normalCooldown + punishment);
+            }
+        }
         this.setCooldown(PowerIndex.SKILL_2, normalCooldown + punishment);
     }
+
+    private float playerheadRotY = 0;
+    private float playerheadRotX = 0;
 
     @Override
     public void tickPower() {
@@ -704,12 +754,26 @@ public class Powers20thCenturyBoy extends NewDashPreset {
             staticMode = 0;
         }
 
+        /*
+        if (self instanceof AbstractSkeleton SK && SK.level() != null && SK.getTarget() == null) {
+            if (SK.level().canSeeSky(SK.blockPosition()) && SK.level().isDay() && SK.isOnFire()
+                    && SK.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
+                if (!invincibleState) {
+                    setInvincibleState(true, true);
+                }
+            }else {
+                if (invincibleState) {
+                    setInvincibleState(false, true);
+                }
+            }
+        }
+        */
 
         if (deflectTicks > 0) deflectTicks--;
 
         if (!invincibleState){
-            if (currentDefenseTicks < maxDefenceTicks){
-                currentDefenseTicks += chargingDefenseTicks;
+            if (currentDefenseTicks < getMaxDefenceTicks()){
+                currentDefenseTicks += getChargeDefenseTicks();
             }
             if (shouldDefenceTick && waitTicks > 0){
                 waitTicks--;
@@ -717,20 +781,27 @@ public class Powers20thCenturyBoy extends NewDashPreset {
         } else {
             if (shouldDefenceTick){
                 currentDefenseTicks--;
-                stallingTicks++;
             }
             if (currentDefenseTicks < 1){
                 if (ClientNetworking.getAppropriateConfig().centuryBoySettings.useOldStallSytem) {
                     this.getSelf().hurt(ModDamageTypes.of(self.level(), ModDamageTypes.BRAIN_DEAD, this.self),
                             self.getMaxHealth() + 4f);
                 } else {
-                    setInvincibleState(false);
                     setCooldownCheck();
+                    setInvincibleState(false);
                 }
             }
         }
         if (waitTicks < 0){
             shouldDefenceTick = false;
+        }
+    }
+
+    public void tickPowerEnd(){
+        super.tickPowerEnd();
+        if (invincibleState && self instanceof Player PL && !ClientNetworking.getAppropriateConfig().centuryBoySettings.CBCanMoveCamera) {
+            PL.setYHeadRot(playerheadRotY);
+            PL.setXRot(playerheadRotX);
         }
     }
 
@@ -741,7 +812,6 @@ public class Powers20thCenturyBoy extends NewDashPreset {
             double dist = attackTarget.distanceTo(this.getSelf());
             boolean isSkel = this.getSelf() instanceof Skeleton;
 
-
             if (isSkel) {
                 staticMode = 3;
                 mode = 3;
@@ -751,23 +821,28 @@ public class Powers20thCenturyBoy extends NewDashPreset {
             }
 
             if (gticks <= 0){
-
                 if (currentDefenseTicks < 40) {
-                    setInvincibleState(false);
+                    if (invincibleState) {
+                        setInvincibleState(false, true);
+                    }
                 } else if (currentDefenseTicks > 100 || invincibleState) {
                     if (isSkel) {
-                        if (invincibleState && dist > 6) {
-                            setInvincibleState(false);
-                            gticks += 80;
+                        if (dist > 6) {
+                            if (invincibleState) {
+                                setInvincibleState(false, true);
+                                gticks += 80;
+                            }
                         } else if (!invincibleState) {
-                            setInvincibleState(true);
+                            setInvincibleState(true,true);
                         }
                     } else {
-                        if (invincibleState && dist <= 2) {
-                            setInvincibleState(false);
-                            gticks += 80;
-                        } else if (!invincibleState) {
-                            setInvincibleState(true);
+                        if (dist <= 2) {
+                            if (invincibleState) {
+                                setInvincibleState(false, true);
+                                gticks += 80;
+                            }
+                        } else if (!invincibleState && dist > 2) {
+                            setInvincibleState(true, true);
                         }
                     }
                 }
@@ -902,14 +977,14 @@ public class Powers20thCenturyBoy extends NewDashPreset {
             } else {
                 level.playSound(null, this.getSelf().blockPosition(), ModSounds.CENTURY_BOY_HIT_EVENT, SoundSource.PLAYERS, 1F, 1.0F);
             }
-            deflectTicks += 8;
+            deflectTicks += 4;
         }
     }
 
     /** hud **/
     @Override
     public boolean replaceHudActively() {
-        return (invincibleState || currentDefenseTicks < maxDefenceTicks);
+        return (invincibleState || currentDefenseTicks < getMaxDefenceTicks());
     }
     public void getReplacementHUD(GuiGraphics context, Player cameraPlayer, int screenWidth, int screenHeight, int x,
                                   boolean removeNum){
@@ -922,5 +997,8 @@ public class Powers20thCenturyBoy extends NewDashPreset {
     }
     public int getDefenceTicks() {
         return currentDefenseTicks;
+    }
+    private int getChargeDefenseTicks() {
+        return chargingDefenseTicks;
     }
 }
